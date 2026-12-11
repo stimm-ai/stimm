@@ -459,6 +459,141 @@
       }
     },
     {
+      "id": "inworld",
+      "label": "Inworld",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/inworld.md"
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Meta",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/meta.md"
+      }
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "defaultModel": "gpt-4o-mini-transcribe",
+      "presets": [
+        "gpt-4o-mini-transcribe",
+        "gpt-4o-transcribe",
+        "whisper-1"
+      ],
+      "api": {
+        "kind": "openai-compat",
+        "baseUrl": "https://api.openai.com",
+        "includeFilter": "transcribe|whisper",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/openai.md"
+      },
+      "parameters": [
+        {
+          "name": "language",
+          "required": false,
+          "default": "en",
+          "type": "str | list[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "detect_language",
+          "required": false,
+          "default": false,
+          "type": "bool",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "model",
+          "required": false,
+          "default": "gpt-4o-mini-transcribe",
+          "type": "STTModels | str",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "prompt",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "keywords",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[list[str]]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "turn_detection",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[SessionTurnDetection]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "noise_reduction_type",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "temperature",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[float]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "base_url",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "api_key",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "client",
+          "required": false,
+          "default": null,
+          "type": "openai.AsyncClient | None",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "use_realtime",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[bool]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "vad",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[vad.VAD | None]",
+          "source": "runtime-introspection"
+        }
+      ]
+    },
+    {
       "id": "spacexai",
       "label": "SpaceXAI",
       "defaultModel": "default",
@@ -1400,8 +1535,8 @@
       }
     },
     {
-      "id": "inworld",
-      "label": "Inworld",
+      "id": "lokutor",
+      "label": "Lokutor",
       "defaultModel": "default",
       "presets": [
         "default"
@@ -1409,20 +1544,7 @@
       "parameters": [],
       "api": {
         "kind": "livekit-docs",
-        "docsUrl": "https://docs.livekit.io/agents/models/stt/inworld.md"
-      }
-    },
-    {
-      "id": "meta",
-      "label": "Meta",
-      "defaultModel": "default",
-      "presets": [
-        "default"
-      ],
-      "parameters": [],
-      "api": {
-        "kind": "livekit-docs",
-        "docsUrl": "https://docs.livekit.io/agents/models/stt/meta.md"
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/lokutor.md"
       }
     },
     {
@@ -1457,6 +1579,19 @@
       }
     },
     {
+      "id": "nabrah",
+      "label": "Nabrah",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/nabrah.md"
+      }
+    },
+    {
       "id": "nvidia",
       "label": "Nvidia",
       "defaultModel": "default",
@@ -1479,115 +1614,6 @@
       }
     },
     {
-      "id": "openai",
-      "label": "OpenAI",
-      "defaultModel": "gpt-4o-mini-transcribe",
-      "presets": [
-        "gpt-4o-mini-transcribe",
-        "gpt-4o-transcribe",
-        "whisper-1"
-      ],
-      "api": {
-        "kind": "openai-compat",
-        "baseUrl": "https://api.openai.com",
-        "includeFilter": "transcribe|whisper",
-        "docsUrl": "https://docs.livekit.io/agents/models/stt/openai.md"
-      },
-      "parameters": [
-        {
-          "name": "language",
-          "required": false,
-          "default": "en",
-          "type": "str | list[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "detect_language",
-          "required": false,
-          "default": false,
-          "type": "bool",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "model",
-          "required": false,
-          "default": "gpt-4o-mini-transcribe",
-          "type": "STTModels | str",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "prompt",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "keywords",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[list[str]]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "turn_detection",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[SessionTurnDetection]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "noise_reduction_type",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "temperature",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[float]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "base_url",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "api_key",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "client",
-          "required": false,
-          "default": null,
-          "type": "openai.AsyncClient | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "use_realtime",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[bool]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "vad",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[vad.VAD | None]",
-          "source": "runtime-introspection"
-        }
-      ]
-    },
-    {
       "id": "ovhcloud",
       "label": "OVHCloud",
       "defaultModel": "default",
@@ -1598,6 +1624,19 @@
       "api": {
         "kind": "livekit-docs",
         "docsUrl": "https://docs.livekit.io/agents/models/stt/ovhcloud.md"
+      }
+    },
+    {
+      "id": "reson8",
+      "label": "Reson8",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/reson8.md"
       }
     },
     {
@@ -1708,9 +1747,36 @@
         "kind": "livekit-docs",
         "docsUrl": "https://docs.livekit.io/agents/models/stt/spitch.md"
       }
+    },
+    {
+      "id": "zoom",
+      "label": "Zoom",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/stt/zoom.md"
+      }
     }
   ],
   "tts": [
+    {
+      "id": "assemblyai",
+      "label": "AssemblyAI",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/assemblyai.md"
+      },
+      "defaultVoice": "default"
+    },
     {
       "id": "cartesia",
       "label": "Cartesia",
@@ -1874,6 +1940,84 @@
       "defaultVoice": "default"
     },
     {
+      "id": "gemini",
+      "label": "Gemini",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [
+        {
+          "name": "model",
+          "required": false,
+          "default": "gemini-3.1-flash-tts-preview",
+          "type": "GEMINI_TTS_MODELS | str",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "voice_name",
+          "required": false,
+          "default": "Kore",
+          "type": "GEMINI_VOICES | str",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "api_key",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "vertexai",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[bool]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "location",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "instructions",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str | None]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "speakers",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[dict[str, str]]",
+          "source": "runtime-introspection"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "default": "NOT_GIVEN",
+          "type": "NotGivenOr[str]",
+          "source": "runtime-introspection"
+        }
+      ],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/gemini.md"
+      },
+      "defaultVoice": "default"
+    },
+    {
       "id": "gradium",
       "label": "Gradium",
       "defaultModel": "default",
@@ -1907,6 +2051,20 @@
       "api": {
         "kind": "livekit-docs",
         "docsUrl": "https://docs.livekit.io/agents/models/tts/inworld.md"
+      },
+      "defaultVoice": "default"
+    },
+    {
+      "id": "microsoft-ai",
+      "label": "Microsoft AI",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/microsoft-ai.md"
       },
       "defaultVoice": "default"
     },
@@ -2678,80 +2836,16 @@
       ]
     },
     {
-      "id": "gemini",
-      "label": "Gemini",
+      "id": "finesse",
+      "label": "Finesse",
       "defaultModel": "default",
       "presets": [
         "default"
       ],
-      "parameters": [
-        {
-          "name": "model",
-          "required": false,
-          "default": "gemini-3.1-flash-tts-preview",
-          "type": "GEMINI_TTS_MODELS | str",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "voice_name",
-          "required": false,
-          "default": "Kore",
-          "type": "GEMINI_VOICES | str",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "api_key",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "vertexai",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[bool]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "project",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "location",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "instructions",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str | None]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "speakers",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[dict[str, str]]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "speaker",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[str]",
-          "source": "runtime-introspection"
-        }
-      ],
+      "parameters": [],
       "api": {
         "kind": "livekit-docs",
-        "docsUrl": "https://docs.livekit.io/agents/models/tts/gemini.md"
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/finesse.md"
       },
       "defaultVoice": "default"
     },
@@ -2958,103 +3052,6 @@
       "defaultVoice": "default"
     },
     {
-      "id": "hume",
-      "label": "Hume",
-      "defaultModel": "2",
-      "presets": [
-        "1",
-        "2"
-      ],
-      "parameters": [
-        {
-          "name": "api_key",
-          "required": false,
-          "default": null,
-          "type": "str | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "voice",
-          "required": false,
-          "default": {
-            "name": "Male English Actor",
-            "provider": "HUME_AI"
-          },
-          "type": "VoiceById | VoiceByName | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "model_version",
-          "required": false,
-          "default": "1",
-          "type": "ModelVersion | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "description",
-          "required": false,
-          "default": null,
-          "type": "str | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "speed",
-          "required": false,
-          "default": null,
-          "type": "float | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "trailing_silence",
-          "required": false,
-          "default": null,
-          "type": "float | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "context",
-          "required": false,
-          "default": null,
-          "type": "str | list[Utterance] | None",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "instant_mode",
-          "required": false,
-          "default": "NOT_GIVEN",
-          "type": "NotGivenOr[bool]",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "audio_format",
-          "required": false,
-          "default": "mp3",
-          "type": "AudioFormat",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "base_url",
-          "required": false,
-          "default": "https://api.hume.ai",
-          "type": "str",
-          "source": "runtime-introspection"
-        },
-        {
-          "name": "http_session",
-          "required": false,
-          "default": null,
-          "type": "aiohttp.ClientSession | None",
-          "source": "runtime-introspection"
-        }
-      ],
-      "api": {
-        "kind": "livekit-docs",
-        "docsUrl": "https://docs.livekit.io/agents/models/tts/hume.md"
-      },
-      "defaultVoice": "default",
-      "modelParam": "model_version"
-    },
-    {
       "id": "kokoro",
       "label": "Kokoro",
       "defaultModel": "default",
@@ -3088,8 +3085,8 @@
       "defaultVoice": "default"
     },
     {
-      "id": "microsoft-ai",
-      "label": "Microsoft AI",
+      "id": "lokutor",
+      "label": "Lokutor",
       "defaultModel": "default",
       "presets": [
         "default"
@@ -3097,7 +3094,7 @@
       "parameters": [],
       "api": {
         "kind": "livekit-docs",
-        "docsUrl": "https://docs.livekit.io/agents/models/tts/microsoft-ai.md"
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/lokutor.md"
       },
       "defaultVoice": "default"
     },
@@ -3460,6 +3457,20 @@
         "docsUrl": "https://docs.livekit.io/agents/models/tts/spitch.md"
       },
       "defaultVoice": "default"
+    },
+    {
+      "id": "vakyam",
+      "label": "Vakyam",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/tts/vakyam.md"
+      },
+      "defaultVoice": "default"
     }
   ],
   "llm": [
@@ -3658,6 +3669,32 @@
       }
     },
     {
+      "id": "kimi",
+      "label": "Kimi",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/llm/kimi.md"
+      }
+    },
+    {
+      "id": "meta",
+      "label": "Meta",
+      "defaultModel": "default",
+      "presets": [
+        "default"
+      ],
+      "parameters": [],
+      "api": {
+        "kind": "livekit-docs",
+        "docsUrl": "https://docs.livekit.io/agents/models/llm/meta.md"
+      }
+    },
+    {
       "id": "openai",
       "label": "OpenAI",
       "defaultModel": "gpt-4o-mini",
@@ -3798,7 +3835,9 @@
           "required": false,
           "default": "NOT_GIVEN",
           "type": "NotGivenOr[ReasoningEffort]",
-          "source": "runtime-introspection"
+          "source": "runtime-introspection",
+          "description": "accepts `low`, `medium`, `high`, and `xhigh`. LiveKit sends `low` when you omit it. An unsupported value, such as `none` or `minimal`, is replaced with `low`.",
+          "docSource": "https://docs.livekit.io/agents/models/llm/openai.md"
         },
         {
           "name": "verbosity",

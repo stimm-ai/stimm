@@ -65,3 +65,30 @@ def test_tts_plugin_without_model_is_built(monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setenv("STIMM_TTS_VOICE", "fr-FR-DeniseNeural")
 
     assert worker._make_tts().voice == "fr-FR-DeniseNeural"
+
+
+class OpenAILikeLLM:
+    """Like openai.LLM: the Telnyx factory is a static method on the class."""
+
+    def __init__(self, *, model: str = "", api_key: str | None = None) -> None:
+        self.model = model
+        self.api_key = api_key
+        self.factory = "LLM"
+
+    @staticmethod
+    def with_telnyx(*, model: str = "", api_key: str | None = None) -> "OpenAILikeLLM":
+        llm = OpenAILikeLLM(model=model, api_key=api_key)
+        llm.factory = "with_telnyx"
+        return llm
+
+
+@pytest.mark.parametrize(("provider", "factory"), [("openai", "LLM"), ("telnyx", "with_telnyx")])
+def test_llm_is_built_with_the_contract_constructor(
+    monkeypatch: pytest.MonkeyPatch, provider: str, factory: str
+) -> None:
+    _use_plugin(monkeypatch, LLM=OpenAILikeLLM)
+    monkeypatch.setenv("STIMM_LLM_PROVIDER", provider)
+    monkeypatch.setenv("STIMM_LLM_MODEL", "zai-org/GLM-5.3-Flash")
+
+    llm = worker._make_llm()
+    assert (llm.factory, llm.model) == (factory, "zai-org/GLM-5.3-Flash")

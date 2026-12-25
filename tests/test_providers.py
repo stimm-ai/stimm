@@ -45,6 +45,9 @@ class TestExtraResolution:
     def test_required_extra_for_openai_compatible_provider(self) -> None:
         assert required_extra_for_provider("llm", "azure-openai") == "openai"
 
+    def test_required_extra_for_telnyx_llm(self) -> None:
+        assert required_extra_for_provider("llm", "telnyx") == "openai"
+
     def test_required_extras_for_selection_is_unique_sorted(self) -> None:
         extras = required_extras_for_selection(stt="deepgram", tts="openai", llm="azure-openai")
         assert extras == ["deepgram", "openai"]

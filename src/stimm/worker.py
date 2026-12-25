@@ -20,9 +20,9 @@ STIMM_TTS_VOICE      voice name/id (default: ash)
 STIMM_TTS_API_KEY    override API key for TTS provider
 
 STIMM_LLM_PROVIDER   openai (default) | anthropic | gemini | groq | azure-openai
-                     | cerebras | fireworks | together
+                     | cerebras | fireworks | together | telnyx
 STIMM_LLM_MODEL      provider-specific model name (default: gpt-4o-mini)
-STIMM_LLM_API_KEY    override API key for LLM provider
+STIMM_LLM_API_KEY    override API key for LLM provider (telnyx: TELNYX_API_KEY)
 
 STIMM_BUFFERING      MEDIUM (default) — see :class:`~stimm.BufferingLevel`
 STIMM_MODE           hybrid (default) | fast | supervisor
@@ -255,6 +255,11 @@ def _make_llm() -> Any:
     api_key = os.environ.get("STIMM_LLM_API_KEY")
     mod = _load_plugin("llm", provider)
 
+    # The contract names the constructor, which may be nested (LLM.with_telnyx)
+    ctor = mod
+    for part in resolve_runtime_provider("llm", provider)["constructor"].split("."):
+        ctor = getattr(ctor, part)
+
     kwargs: dict[str, Any] = {"model": model}
 
     if temperature is not None:
@@ -263,7 +268,7 @@ def _make_llm() -> Any:
     if api_key:
         kwargs["api_key"] = api_key
 
-    return _construct(mod.LLM, kwargs)
+    return _construct(ctor, kwargs)
 
 
 # ---------------------------------------------------------------------------

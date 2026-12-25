@@ -43,6 +43,7 @@
     {"id": "azure-openai", "module": "livekit.plugins.openai", "constructor": "LLM"},
     {"id": "cerebras", "module": "livekit.plugins.openai", "constructor": "LLM"},
     {"id": "fireworks", "module": "livekit.plugins.openai", "constructor": "LLM"},
-    {"id": "together", "module": "livekit.plugins.openai", "constructor": "LLM"}
+    {"id": "together", "module": "livekit.plugins.openai", "constructor": "LLM"},
+    {"id": "telnyx", "module": "livekit.plugins.openai", "constructor": "LLM.with_telnyx"}
   ]
 }
